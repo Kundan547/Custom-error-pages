@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-ingress
+  namespace: ingress-nginx
+  annotations:
+    nginx.ingress.kubernetes.io/custom-http-errors: "403,404,503"
+    nginx.ingress.kubernetes.io/default-backend: "custom-error-pages-svc"
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: custom-error-test.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: test-nginx   # <-- main app service, not error pages
+            port:
+              number: 80
+

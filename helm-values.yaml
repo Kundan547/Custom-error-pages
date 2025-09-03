@@ -1,0 +1,17 @@
+controller:
+  # This section configures the ingress controller's behavior.
+
+  # customHttpErrors is a comma-separated list of HTTP status codes.
+  # When the controller encounters one of these errors, it will
+  # redirect the request to the default backend service.
+  customHttpErrors: "404,503"
+
+  # We need to disable the default backend provided by the chart
+  # so that we can use our own custom one.
+  defaultBackend:
+    enabled: false
+
+  # This is the key that tells the ingress controller which service
+  # and namespace to use as the default backend. The format is
+  # "namespace/service-name".
+  defaultBackendService: "ingress-nginx/custom-error-pages-svc"
